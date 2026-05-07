@@ -21,12 +21,13 @@ import { cardsData, featureCardsData, actionButtonsData } from '../data/cards';
 import CardCarousel from '../components/CardCarousel';
 import ActionButton from '../components/ActionButton';
 import FeatureCard from '../components/FeatureCard';
-import BottomTabBar from '../components/BottomTabBar';
+import BottomSheetModal from '../components/BottomSheetModal';
+import AddCardForm from '../components/AddCardForm';
 
 const CardsScreen = () => {
   const insets = useSafeAreaInsets();
   const [cards, setCards] = useState(cardsData);
-  const [activeTab, setActiveTab] = useState('Cards');
+  const [showAddCardModal, setShowAddCardModal] = useState(false);
 
   // Handle card removal
   const handleRemoveCard = useCallback((cardId) => {
@@ -36,7 +37,10 @@ const CardsScreen = () => {
   // Handle action button press
   const handleActionPress = useCallback((buttonId) => {
     console.log('Action button pressed:', buttonId);
-    // Add logic for action buttons
+    // Open add card modal for "Add new card" button
+    if (buttonId === '2') {
+      setShowAddCardModal(true);
+    }
   }, []);
 
   // Handle feature card press
@@ -45,10 +49,23 @@ const CardsScreen = () => {
     // Add navigation or feature logic
   }, []);
 
-  // Handle tab press
-  const handleTabPress = useCallback((tabName) => {
-    setActiveTab(tabName);
-    // Add navigation logic
+  // Handle card form submission
+  const handleCardSubmit = useCallback(async (formData) => {
+    console.log('Card submitted:', formData);
+    // Add new card to the list
+    const newCard = {
+      id: Date.now().toString(),
+      bankName: 'New Card',
+      bankLogo: 'NC',
+      cardNumber: formData.cardNumber,
+      balance: '$0.00',
+      validDate: formData.expiry,
+      status: 'Active',
+      gradientStart: '#6B4C9A',
+      gradientEnd: '#8B6FB8',
+      cardType: 'Visa',
+    };
+    setCards((prevCards) => [...prevCards, newCard]);
   }, []);
 
   return (
@@ -99,20 +116,19 @@ const CardsScreen = () => {
             ))}
           </View>
         </ScrollView>
-
-        {/* Bottom Tab Bar */}
-        <View style={[styles.tabBarContainer, { paddingBottom: insets.bottom }]}>
-          <BottomTabBar
-            tabs={[
-              { id: '1', name: 'Home', icon: 'home-outline', activeIcon: 'home' },
-              { id: '2', name: 'Cards', icon: 'card-outline', activeIcon: 'card' },
-              { id: '3', name: 'Transactions', icon: 'list-outline', activeIcon: 'list' },
-            ]}
-            activeTab={activeTab}
-            onTabPress={handleTabPress}
-          />
-        </View>
       </View>
+
+      {/* Add Card Bottom Sheet Modal */}
+      <BottomSheetModal
+        visible={showAddCardModal}
+        onClose={() => setShowAddCardModal(false)}
+        snapPoints={['60%']}
+      >
+        <AddCardForm
+          onSubmit={handleCardSubmit}
+          onClose={() => setShowAddCardModal(false)}
+        />
+      </BottomSheetModal>
     </SafeAreaView>
   );
 };
@@ -165,15 +181,6 @@ const styles = StyleSheet.create({
     fontWeight: Typography.fontWeight.semibold,
     color: Colors.textPrimary,
     marginBottom: Spacing.margin.md,
-  },
-  tabBarContainer: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    backgroundColor: Colors.white,
-    borderTopWidth: 1,
-    borderTopColor: Colors.borderLight,
   },
 });
 

@@ -248,8 +248,6 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.securityBg,
     borderRadius: Spacing.borderRadius.md,
     padding: Spacing.padding.lg,
-    marginTop: Spacing.margin.md,
-    marginBottom: Spacing.margin.md,
   },
   securityIconContainer: {
     width: 40,

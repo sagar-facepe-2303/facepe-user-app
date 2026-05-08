@@ -128,7 +128,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.background,
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
-    maxHeight: '55%',
+    maxHeight: '60%',
     padding: 24,
   },
   webScrollView: {

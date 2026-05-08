@@ -49,6 +49,8 @@ const CardsScreen = () => {
     // Add navigation or feature logic
   }, []);
 
+console.log('CardsScreen rendered with cards:', actionButtonsData);
+
   // Handle card form submission
   const handleCardSubmit = useCallback(async (formData) => {
     console.log('Card submitted:', formData);

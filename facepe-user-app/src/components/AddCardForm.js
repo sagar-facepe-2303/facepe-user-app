@@ -187,7 +187,7 @@ const AddCardForm = React.memo(({ onSubmit, onClose }) => {
         {/* Security Info Card */}
         <View style={styles.securityInfoCard}>
           <View style={styles.securityIconContainer}>
-            <Ionicons name="shield-checkmark" size={24} color={Colors.primary} />
+            <Ionicons name="shield-checkmark" size={24} color="#5F15EE" />
           </View>
           <Text style={styles.securityInfoText}>
             Bank-level encryption keeps your data hidden.
@@ -247,7 +247,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: Colors.securityBg,
     borderRadius: Spacing.borderRadius.md,
-    padding: Spacing.padding.md,
+    padding: Spacing.padding.lg,
     marginTop: Spacing.margin.md,
     marginBottom: Spacing.margin.md,
   },
@@ -263,8 +263,10 @@ const styles = StyleSheet.create({
   securityInfoText: {
     flex: 1,
     fontSize: Typography.fontSize.sm,
-    color: Colors.textSecondary,
-    lineHeight: Typography.lineHeight.normal,
+    color: Colors.textPrimary,
+    // lineHeight: Typography.lineHeight.normal,
+    fontWeight: Typography.fontWeight.medium,
+    maxWidth: '75%',
   },
 });
 
